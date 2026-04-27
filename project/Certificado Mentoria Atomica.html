@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificado de Conclusão — Mentoria Atômica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Fontdiner+Swanky&family=Jost:wght@300;400;500;600&family=Lobster&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --creme-100: #FCF9F2;
+    --creme-300: #E5DBC7;
+    --gunmetal-300: #A9A9A9;
+    --gunmetal-500: #686868;
+    --gunmetal-700: #3D3D3D;
+    --gunmetal-900: #1B1B1B;
+    --ciano-500: #67BBC0;
+    --ciano-700: #008C94;
+    --amarelo-500: #FCCA29;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #67BBC0 url('uploads/1950s seamless geometrical wallpapper pattern. googie, space age, atomic age, mid century modern style. vivid contrasting color cyan 67bbc0 , yellow fcca29 , red FF304C , cream f7f1e1. Use dar-4d7cd680.png') center center / 100vh 100vh repeat;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 32px;
+    font-family: 'Jost', sans-serif;
+  }
+
+  /* ── Certificate ── */
+  .cert {
+    width: 1050px;
+    background-color: #FCF9F2;
+    border: 3px solid #FCCA29;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 8px 8px 0px #FCCA29;
+  }
+
+  /* Paper texture layer */
+  .cert-paper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    border-radius: 14px;
+  }
+  .cert-paper img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    /* tall enough so rotated image covers cert width (1050px) */
+    height: 1100px;
+    width: auto;
+    max-width: none;
+  }
+
+  /* ── Stripes ── */
+  .stripe {
+    height: 10px;
+    flex-shrink: 0;
+    background: repeating-linear-gradient(90deg,
+      #FCCA29 0, #FCCA29 40px,
+      #67BBC0 40px, #67BBC0 80px,
+      #1B1B1B 80px, #1B1B1B 120px
+    );
+  }
+  .stripe.bottom {
+    background: repeating-linear-gradient(90deg,
+      #1B1B1B 0, #1B1B1B 40px,
+      #67BBC0 40px, #67BBC0 80px,
+      #FCCA29 80px, #FCCA29 120px
+    );
+  }
+
+  /* ── Content wrapper ── */
+  .content {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+    padding: 32px 52px 26px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Header row ── */
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .logo { height: 34px; opacity: 0.82; position: relative; z-index: 3; }
+
+  .cert-label { text-align: center; }
+  .cert-overline {
+    font-family: 'Oswald', sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gunmetal-500);
+  }
+  .cert-title {
+    font-family: 'Caprasimo', serif;
+    font-size: 19px;
+    color: var(--gunmetal-900);
+    margin-top: 2px;
+  }
+
+  .cert-meta {
+    font-family: 'Jost', sans-serif;
+    font-size: 10.5px;
+    color: var(--gunmetal-500);
+    text-align: right;
+    line-height: 1.65;
+  }
+
+  /* ── Thin rule ── */
+  hr {
+    border: none;
+    border-top: 1px solid var(--creme-300);
+    margin: 0 0 18px;
+  }
+
+  /* ── Central hero block ── */
+  .central {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    margin-bottom: 18px;
+  }
+
+  .certify-intro {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gunmetal-500);
+    font-weight: 500;
+  }
+
+  /* ── Googie plaque (certify block) ── */
+  .googie-plaque {
+    position: relative;
+    padding: 16px 52px 18px;
+    margin: 0 -20px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .googie-plaque-bg {
+    position: absolute !important;
+    inset: 0;
+    background: #1B1B1B;
+    clip-path: polygon(0% 10%, 2% 2%, 97% 0%, 100% 6%, 99% 88%, 97% 96%, 98% 100%, 3% 98%, 0% 94%);
+    z-index: 0 !important;
+  }
+  .googie-plaque-stripe {
+    position: absolute !important;
+    top: 0; left: 0; right: 0;
+    height: 9px;
+    background: #FCCA29;
+    clip-path: polygon(2% 0%, 98% 0%, 96% 100%, 4% 100%);
+    z-index: 1 !important;
+  }
+  .googie-plaque-stripe2 {
+    position: absolute !important;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: #67BBC0;
+    clip-path: polygon(3% 0%, 97% 0%, 98% 100%, 2% 100%);
+    z-index: 1 !important;
+  }
+  .googie-plaque > .certify-intro,
+  .googie-plaque > .name-highlight,
+  .googie-plaque > .course-concluded {
+    position: relative;
+    z-index: 2;
+  }
+  .googie-plaque .certify-intro {
+    color: #E5DBC7;
+    letter-spacing: 3px;
+    font-size: 10px;
+  }
+  .googie-plaque .course-concluded {
+    color: #E5DBC7;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .name-highlight {
+    position: relative;
+    display: inline-block;
+    padding: 6px 28px 8px 22px;
+    margin: 2px 0 6px;
+  }
+  .name-highlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #FCCA29;
+    clip-path: polygon(
+      4% 0%,
+      97% 3%,
+      100% 82%,
+      96% 100%,
+      2% 97%,
+      0% 18%
+    );
+    z-index: 0;
+  }
+  .name-highlight .student-name {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: 'Caprasimo', serif;
+    font-size: 26px;
+    color: var(--gunmetal-900);
+    line-height: 1.1;
+  }
+
+  .course-concluded {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    color: var(--gunmetal-500);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+
+  /* Seal */
+  .seal-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border: 2px solid var(--gunmetal-900);
+    border-radius: 6px;
+    display: block;
+    margin: 4px auto 10px;
+  }
+
+  .course-name {
+    font-family: 'Fontdiner Swanky', cursive;
+    font-size: 50px;
+    color: var(--gunmetal-900);
+    line-height: 1.0;
+    text-shadow: 4px 4px 0px #A8DEE0;
+  }
+
+  .course-subtitle {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gunmetal-700);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── Lower intro ── */
+  .lower-intro {
+    font-family: 'Jost', sans-serif;
+    font-size: 11.5px;
+    color: var(--gunmetal-700);
+    line-height: 1.6;
+    border-top: 1px solid var(--creme-300);
+    padding-top: 12px;
+    margin-bottom: 12px;
+  }
+  .lower-intro strong { color: var(--gunmetal-900); font-weight: 600; }
+
+  /* ── Lower: 3-col grid ── */
+  .lower {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0 28px;
+    margin-bottom: 14px;
+  }
+
+  .col { font-family: 'Jost', sans-serif; font-size: 11.5px; line-height: 1.55; color: var(--gunmetal-700); }
+  .col strong { color: var(--gunmetal-900); font-weight: 600; }
+  .col .skill-title { display: block; margin-bottom: 2px; }
+  .col .arrow { color: var(--ciano-700); font-weight: 700; margin-right: 3px; }
+  .col .overline {
+    font-family: 'Oswald', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gunmetal-300);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* ── Signature ── */
+  .signature-strip {
+    border-top: 1px solid var(--creme-300);
+    padding-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sig-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sig-photo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gunmetal-900);
+    flex-shrink: 0;
+  }
+
+  .sig-name {
+    font-family: 'Lobster', cursive;
+    font-size: 26px;
+    color: var(--gunmetal-900);
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .sig-role {
+    font-family: 'Jost', sans-serif;
+    font-size: 10.5px;
+    color: var(--gunmetal-500);
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+  .sig-location {
+    font-family: 'Jost', sans-serif;
+    font-size: 10.5px;
+    color: var(--gunmetal-500);
+    text-align: right;
+    line-height: 1.65;
+    white-space: nowrap;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .cert { border: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cert">
+  <div class="cert-paper"><img src="uploads/pulp.papper-background (1).png" alt=""></div>
+  <div class="stripe"></div>
+
+  <div class="content" style="border-radius: 0px">
+
+    <div class="header-row">
+      <img src="assets/logo-atomica-preta-sem-fundo.png" alt="Atomica" class="logo">
+      <div class="cert-label">
+        <div class="cert-overline">Documento Oficial</div>
+        <div class="cert-title">Certificado de Conclusão</div>
+      </div>
+      <div class="cert-meta"></div>
+    </div>
+
+    <hr>
+
+    <div class="central">
+    <div class="certify-intro">Certificamos que</div>
+      <div class="name-highlight">
+        <div class="student-name">[Nome do(a) Aluno(a)]</div>
+      </div>
+      <div class="course-concluded">concluiu com êxito a</div>
+      <img src="uploads/3a5df82f-f4cb-44ab-bbf5-61e9e715c22f (1).png" alt="Selo — Máquina de Escrever" class="seal-img" style="border-style: none">
+      <div class="course-name">Mentoria Atômica</div>
+      <div class="course-subtitle">IA para Estratégia e Criação de Conteúdo</div>
+    </div>
+
+    <div class="lower-intro">
+      Ao longo de <strong>20 horas</strong> de formação prática e imersiva, realizadas entre <strong>16 de março e 14 de abril de 2026</strong>, o(a) participante comprovou domínio em:
+    </div>
+
+    <div class="lower">
+      <div class="col">
+        <span class="overline">Competência I</span>
+        <strong class="skill-title"><span class="arrow">→</span>Engenharia de Prompt e de Contexto</strong>
+        Estruturação de instruções para extrair o melhor da IA em diferentes cenários de marketing e criação.
+      </div>
+      <div class="col">
+        <span class="overline">Competência II</span>
+        <strong class="skill-title"><span class="arrow">→</span>ChatGPT, Gemini, NotebookLM e Claude</strong>
+        Capacidades, limitações e aplicações estratégicas de cada plataforma.
+      </div>
+      <div class="col">
+        <span class="overline">Competência III</span>
+        <strong class="skill-title"><span class="arrow">→</span>Deep Research e Projects/Gems</strong>
+        Uso avançado de pesquisa profunda e criação de ambientes personalizados para automatizar tarefas recorrentes.
+      </div>
+    </div>
+
+    <div class="signature-strip">
+      <div class="sig-inner">
+        <img src="uploads/Atomica (6).png" alt="Pedro Armbrust" class="sig-photo">
+        <div>
+          <div class="sig-name">Pedro Armbrust</div>
+          <div class="sig-role">Mentor · Especialista em AI Marketing</div>
+        </div>
+      </div>
+      <div class="sig-location">Lisboa, Portugal · 14 de abril de 2026</div>
+    </div>
+
+  </div>
+
+  <div class="stripe bottom"></div>
+</div>
+
+</body>
+</html>

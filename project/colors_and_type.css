@@ -1,0 +1,455 @@
+/* ============================================================
+   ATOMICA DESIGN SYSTEM — Colors & Typography
+   Atompunk / Sci-Fi Retro-Futurism | AI Marketing Brand
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   @font-face — Brand Fonts (self-hosted, from fonts/)
+   ------------------------------------------------------------ */
+
+/* Caprasimo — Display / Headline */
+@font-face {
+  font-family: 'Caprasimo';
+  src: url('fonts/Caprasimo-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Fontdiner Swanky — Hero H1 Display */
+@font-face {
+  font-family: 'Fontdiner Swanky';
+  src: url('fonts/FontdinerSwanky-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Jost — Body / UI (Variable) */
+@font-face {
+  font-family: 'Jost';
+  src: url('fonts/Jost-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Jost';
+  src: url('fonts/Jost-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Oswald — Subtitle / Labels (Variable) */
+@font-face {
+  font-family: 'Oswald';
+  src: url('fonts/Oswald-VariableFont_wght.ttf') format('truetype');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Lobster — Decorative Details */
+@font-face {
+  font-family: 'Lobster';
+  src: url('fonts/Lobster-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------
+   COLOR TOKENS — Base Palette + Full Tonal Scales
+   Source: Guia de Marca Atomica, secção 2.2.1.1
+   ------------------------------------------------------------ */
+:root {
+
+  /* ── Neutros ─────────────────────────────────────────────── */
+  --creme-100:      #FCF9F2;   /* Primary surface / background */
+  --creme-300:      #E5DBC7;   /* Secondary bg, dividers, passive highlight */
+  --gunmetal-900:   #1B1B1B;   /* Primary text, titles, icons */
+  --gunmetal-700:   #3D3D3D;   /* Secondary text, descriptions, placeholders */
+  --gunmetal-500:   #686868;   /* Disabled elements, borders, dividers */
+  --gunmetal-300:   #A9A9A9;   /* Input borders, subtle icons, card shadows */
+
+  /* ── Ciano (Atomic Cyan) ─────────────────────────────────── */
+  --ciano-900:      #005F64;   /* Link text (max contrast on light bg) */
+  --ciano-700:      #008C94;   /* Text links — passes AA on Creme-100 */
+  --ciano-500:      #67BBC0;   /* PRIMARY ACTION — buttons, CTAs */
+  --ciano-300:      #A8DEE0;   /* Hover/focus for primary buttons; subtle banners */
+  --ciano-100:      #E0F2F3;   /* Very subtle highlight blocks; section bg */
+
+  /* ── Amarelo (Solar Yellow) ──────────────────────────────── */
+  --amarelo-500:    #FCCA29;   /* Visual highlight — banners, tags, attention icons */
+  --amarelo-300:    #FDE68A;   /* Hover/focus for yellow elements */
+  --amarelo-100:    #FEF8E4;   /* Info notification / alert section bg */
+
+  /* ── Vermelho (Cherry Red) ───────────────────────────────── */
+  --vermelho-700:   #D1283F;   /* Error/critical text on light backgrounds */
+  --vermelho-500:   #FF304C;   /* SECONDARY ACTION / URGENCY — strategic CTAs, alerts */
+  --vermelho-300:   #FF8C9B;   /* Hover/focus for red buttons */
+  --vermelho-100:   #FFE5E8;   /* Error/urgency banner bg */
+
+  /* ── Legacy aliases (backwards compat) ──────────────────── */
+  --atomic-cyan:    var(--ciano-500);
+  --solar-yellow:   var(--amarelo-500);
+  --cherry-red:     var(--vermelho-500);
+  --pulp-cream:     #F7F1E1;
+  --pulp-cream-alt: var(--creme-100);
+  --gunmetal:       #272727;
+  --warm-sand:      var(--creme-300);
+  --muted-text:     var(--gunmetal-700);
+  --deep-dark:      var(--gunmetal-900);
+  --mid-grey:       var(--gunmetal-300);
+
+  /* ── Semantic Aliases ───────────────────────────────────── */
+  --color-bg:          var(--creme-100);
+  --color-bg-alt:      var(--creme-300);
+  --color-surface:     var(--creme-100);
+  --color-border:      var(--gunmetal-900);
+  --color-border-soft: var(--creme-300);
+
+  --color-text:        var(--gunmetal-900);
+  --color-text-muted:  var(--gunmetal-700);
+  --color-text-faint:  var(--gunmetal-300);
+
+  --color-primary:     var(--amarelo-500);   /* CTA primary bg */
+  --color-secondary:   var(--ciano-500);     /* CTA secondary / action */
+  --color-accent:      var(--vermelho-500);  /* Urgency / highlights */
+  --color-link:        var(--ciano-700);     /* Text links (AA on creme-100) */
+  --color-error:       var(--vermelho-700);  /* Error text (AA on creme-100) */
+
+  /* ── Section Background Shorthands ─────────────────────── */
+  --bg-section-cyan:   var(--ciano-100);    /* Technology / future sections */
+  --bg-section-yellow: var(--amarelo-100);  /* Feature highlight / optimism */
+  --bg-section-red:    var(--vermelho-100); /* Urgency / promos (use sparingly) */
+}
+
+/* ------------------------------------------------------------
+   TYPOGRAPHY TOKENS
+   ------------------------------------------------------------ */
+:root {
+  /* Font Families */
+  --font-hero:      'Fontdiner Swanky', cursive; /* Hero H1 only — top-level display */
+  --font-headline:  'Caprasimo', serif;          /* H2, H3, CTAs, card titles */
+  --font-subtitle:  'Oswald', sans-serif;        /* Subtitles, labels, uppercase */
+  --font-body:      'Jost', sans-serif;          /* Body text, UI, paragraphs */
+  --font-detail:    'Lobster', cursive;          /* Decorative details, accents */
+
+  /* Type Scale */
+  --text-xs:   0.75rem;    /* 12px — micro labels */
+  --text-sm:   0.875rem;   /* 14px — small UI text */
+  --text-base: 1rem;       /* 16px — base body */
+  --text-md:   1.125rem;   /* 18px — comfortable body */
+  --text-lg:   1.25rem;    /* 20px — large body, subheads */
+  --text-xl:   1.5rem;     /* 24px — section labels */
+  --text-2xl:  2rem;       /* 32px — card titles */
+  --text-3xl:  2.5rem;     /* 40px — section headings */
+  --text-4xl:  3rem;       /* 48px — page headings (mobile) */
+  --text-5xl:  3.75rem;    /* 60px — hero headings */
+  --text-6xl:  4.5rem;     /* 72px — hero display (desktop) */
+
+  /* Line Heights */
+  --leading-tight:  1.15;
+  --leading-snug:   1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed:1.6;
+  --leading-loose:  1.8;
+
+  /* Letter Spacing */
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide:   0.05em;
+  --tracking-wider:  0.1em;
+  --tracking-widest: 0.15em;
+}
+
+/* ------------------------------------------------------------
+   SEMANTIC TYPE STYLES
+   ------------------------------------------------------------ */
+
+/* H1 — Hero headline. Fontdiner Swanky + hard text-shadow */
+.t-h1 {
+  font-family: var(--font-hero);
+  font-size: var(--text-6xl);
+  line-height: var(--leading-tight);
+  color: var(--atomic-cyan);
+  text-shadow: 3px 3px 0px var(--deep-dark);
+  font-weight: 400;
+}
+
+/* H2 — Section title. Caprasimo, gunmetal, yellow shadow */
+.t-h2 {
+  font-family: var(--font-headline);
+  font-size: var(--text-5xl);
+  line-height: var(--leading-tight);
+  color: var(--deep-dark);
+  text-shadow: 3px 3px 0px var(--solar-yellow);
+  font-weight: 400;
+}
+
+/* H3 — Card / subsection title. Caprasimo, no shadow */
+.t-h3 {
+  font-family: var(--font-headline);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-snug);
+  color: var(--deep-dark);
+  font-weight: 400;
+}
+
+/* Subtitle / Label — Oswald uppercase */
+.t-subtitle {
+  font-family: var(--font-subtitle);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--muted-text);
+}
+
+/* Overline label — colored section label (ANTES / DEPOIS / A PONTE) */
+.t-overline {
+  font-family: var(--font-subtitle);
+  font-size: var(--text-base);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-widest);
+}
+.t-overline--cyan  { color: var(--atomic-cyan); }
+.t-overline--red   { color: var(--cherry-red); }
+.t-overline--yellow{ color: var(--solar-yellow); }
+
+/* Body — Jost, comfortable reading */
+.t-body {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+  color: var(--muted-text);
+}
+
+/* Small body / Caption */
+.t-caption {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--muted-text);
+}
+
+/* Detail / Decorative — Lobster */
+.t-detail {
+  font-family: var(--font-detail);
+  font-size: var(--text-xl);
+  color: var(--atomic-cyan);
+}
+
+/* Micro label */
+.t-micro {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--muted-text);
+}
+
+/* Price display */
+.t-price {
+  font-family: var(--font-body);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--atomic-cyan);
+  text-shadow: 2px 2px 0px var(--deep-dark);
+}
+
+/* ------------------------------------------------------------
+   SPACING TOKENS
+   ------------------------------------------------------------ */
+:root {
+  --space-1:  0.25rem;   /* 4px */
+  --space-2:  0.5rem;    /* 8px */
+  --space-3:  0.75rem;   /* 12px */
+  --space-4:  1rem;      /* 16px */
+  --space-5:  1.25rem;   /* 20px */
+  --space-6:  1.5rem;    /* 24px */
+  --space-8:  2rem;      /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+  --space-20: 5rem;      /* 80px */
+  --space-24: 6rem;      /* 96px */
+}
+
+/* ------------------------------------------------------------
+   BORDER RADIUS TOKENS
+   ------------------------------------------------------------ */
+:root {
+  --radius-sm:  4px;    /* Cards (card-raised), badges, inputs */
+  --radius-md:  8px;    /* Minor surfaces */
+  --radius-lg:  12px;   /* CTA buttons */
+  --radius-xl:  16px;   /* Mission cards, image frames */
+  --radius-2xl: 24px;   /* Large modals / overlays */
+  --radius-full:9999px; /* Pills */
+}
+
+/* ------------------------------------------------------------
+   SHADOW SYSTEM (Offset / Hard shadows — Retro Print style)
+   Source: Guia de Marca Atomica, secções 2.2.1.4 e 2.2.1.6
+   ------------------------------------------------------------ */
+:root {
+  /* ── Card Shadows ────────────────────────────────────────── */
+  --shadow-card:           6px 6px 0px var(--gunmetal-300);   /* default card */
+  --shadow-card-dark:      8px 8px 0px var(--gunmetal-900);   /* mission cards */
+  --shadow-card-hover:     4px 4px 0px var(--gunmetal-900);   /* card hover */
+
+  /* ── CTA Button Shadows ──────────────────────────────────── */
+  --shadow-cta-primary:        6px 6px 0 var(--ciano-500);    /* yellow btn → cyan shadow */
+  --shadow-cta-primary-hover:  4px 4px 0 var(--ciano-500);
+  --shadow-cta-secondary:      6px 6px 0 var(--amarelo-500);  /* cyan btn → yellow shadow */
+  --shadow-cta-secondary-hover:4px 4px 0 var(--amarelo-500);
+  --shadow-cta-red:            6px 6px 0 var(--gunmetal-900); /* red btn → dark shadow */
+  --shadow-cta-red-hover:      4px 4px 0 var(--gunmetal-900);
+
+  /* ── Image / Frame Shadows ───────────────────────────────── */
+  --shadow-image-frame:    8px 8px 0px var(--amarelo-500);    /* hero image frame */
+
+  /* ── Text / Title Offset Shadows (secção 2.2.1.6) ──────────
+     RULE A — Fonte Gunmetal-900 → sombra é cor clara da paleta
+     RULE B — Fonte colorida (Ciano/Amarelo/Vermelho) → sombra é Gunmetal-900
+  ── */
+  /* Rule A options (Gunmetal text, coloured shadow) */
+  --text-shadow-gunmetal-yellow: 3px 3px 0px var(--amarelo-300);  /* Energético — padrão H2 */
+  --text-shadow-gunmetal-cyan:   3px 3px 0px var(--ciano-300);    /* Tecnológico */
+  --text-shadow-gunmetal-red:    3px 3px 0px var(--vermelho-300); /* Urgência — usar com moderação */
+  --text-shadow-gunmetal-subtle: 3px 3px 0px var(--creme-300);    /* Subtil — efeito pulp */
+
+  /* Rule B (coloured text, dark shadow) */
+  --text-shadow-cyan-dark:   3px 3px 0px var(--gunmetal-900);  /* Ciano-500 text */
+  --text-shadow-yellow-dark: 3px 3px 0px var(--gunmetal-900);  /* Amarelo-500 text */
+  --text-shadow-red-dark:    3px 3px 0px var(--gunmetal-900);  /* Vermelho-500 text */
+}
+
+/* ------------------------------------------------------------
+   TEXTURE — Vintage Paper / Grain overlay
+   Usage: Add class .bg-grain to any section/div
+   ------------------------------------------------------------ */
+.bg-grain {
+  background-color: var(--pulp-cream-alt);
+  position: relative;
+  overflow: hidden;
+}
+.bg-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.12'/%3E%3C/svg%3E");
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  z-index: 0;
+}
+.bg-grain > * { position: relative; z-index: 1; }
+
+/* ------------------------------------------------------------
+   COMPONENT PRIMITIVES
+   ------------------------------------------------------------ */
+
+/* Card — raised with offset shadow */
+.card-raised {
+  background-color: var(--pulp-cream-alt);
+  border: 2px solid var(--deep-dark);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card-raised:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Mission card — larger shadow, rounded */
+.card-mission {
+  background-color: var(--pulp-cream-alt);
+  border: 2px solid var(--deep-dark);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card-dark);
+  transition: box-shadow 0.3s ease;
+}
+.card-mission:hover {
+  box-shadow: 12px 12px 0px var(--deep-dark);
+}
+
+/* CTA Primary — Solar Yellow / Cyan shadow */
+.cta-primary {
+  display: inline-block;
+  font-family: var(--font-headline);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--deep-dark);
+  background: var(--solar-yellow);
+  padding: 0.75rem 2.25rem;
+  border: 2px solid var(--deep-dark);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cta-primary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cta-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-cta-primary-hover);
+}
+
+/* CTA Secondary — Atomic Cyan / Yellow shadow */
+.cta-secondary {
+  display: inline-block;
+  font-family: var(--font-headline);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--deep-dark);
+  background: var(--atomic-cyan);
+  padding: 0.75rem 2rem;
+  border: 2px solid var(--deep-dark);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cta-secondary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.cta-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-cta-secondary-hover);
+}
+
+/* Badge / Tag */
+.badge {
+  display: inline-block;
+  font-family: var(--font-headline);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+.badge--red    { background: var(--cherry-red);   color: var(--pulp-cream); }
+.badge--cyan   { background: var(--atomic-cyan);  color: var(--pulp-cream); }
+.badge--yellow { background: var(--solar-yellow); color: var(--deep-dark); }
+.badge--dark   { background: var(--deep-dark);    color: var(--pulp-cream); }
+
+/* FAQ / Accordion */
+.faq-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--warm-sand);
+  border: 2px solid var(--muted-text);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.3s ease;
+}
+.faq-summary:hover { background: var(--bg-cyan-wash); }
